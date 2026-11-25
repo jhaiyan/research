@@ -2,6 +2,14 @@
 
 This file defines the complete output format for the final briefing report.
 
+## 结构约束（不可变更的输出契约）
+
+1. 下方的栏目名称、层级、表格表头与概念条目字段是固定契约，不得删除、改名、合并或新增栏目。任何性能优化都不得修改本契约。
+2. 某栏目本期没有可靠条目时，保留该栏目并在表格下方写一行“本期无可靠新增”，不得删除整个栏目，也不得编造条目填充。
+3. 所有条目必须带来源链接，并能回溯到 `evidence.jsonl` 中的证据记录。
+4. 运行档位、检索次数、抓取页面数、候选与入选数量、失败项与覆盖缺口等运行指标写入工作目录的 `metrics.json` 与最终回复，不作为正式报告的新增栏目。
+5. 不设置报告字符数上限；内容多少由证据决定，不以预算为由删减已核实条目。
+
 ## Complete Template
 
 ```markdown
@@ -146,7 +154,7 @@ This file defines the complete output format for the final briefing report.
 ## Format Notes
 
 - **Link Requirements**: All sources in tables must contain complete URLs, format as `[Source Name](Complete URL)`
-- **Chinese Quotes**: In Chinese context, use `"..."` instead of `"..."`
+- **Chinese Quotes**: In Chinese context, use full-width quotes `“...”` and `‘...’`; do not use straight ASCII quotes `"..."` or `'...'` in Chinese prose
 - **Bold Text**: When bolding Chinese text, keep spaces before and after `**` (otherwise renderer may not recognize)
   - Correct: `这是 **重要概念** 的说明`
   - Incorrect: `这是**重要概念**的说明`

@@ -1,16 +1,16 @@
 # Concept Verification and Writing Rules
 
-This file defines the detailed steps for verifying candidate terms and writing final entries. For each candidate term (up to 5 most promising), execute verification steps using **3 independent Subagents in parallel**. Each Subagent reads this file for detailed verification steps.
+This file defines the detailed steps for verifying candidate terms and writing final entries. For each candidate term (up to 5 most promising), use **1 Subagent per concept** to execute all verification steps below in a single pass. Each Subagent reads this file for detailed verification steps.
 
-## Critical: Triple-Agent Verification Requirement
+## Single-Agent Verification Requirement（性能优化，不改变输出契约）
 
-**Each concept MUST be verified by 3 independent Subagents from different perspectives:**
+**Each concept is verified by 1 Subagent covering all three perspectives:**
 
-- **Subagent-A (Origin Tracing)**: Verify the earliest origin of the concept
-- **Subagent-B (Independent Validation)**: Search for independent confirmations from different sources
-- **Subagent-C (Controversy Analysis)**: Collect and analyze supporting and opposing viewpoints
+- **Origin Tracing**: Verify the earliest origin of the concept
+- **Independent Validation**: Search for independent confirmations from different sources
+- **Controversy Analysis**: Collect and analyze supporting and opposing viewpoints
 
-Only after all 3 Subagents complete their verification, compile the results and proceed to writing the final entry.
+Each Subagent must not spawn further Subagents. Query and page-fetch budgets per concept come from `budgets.json`. Only after the Subagent completes all three tasks, proceed to writing the final entry. The output entry structure below is unchanged.
 
 ## 1. Origin Tracing (NOT Limited by Time Range)
 
@@ -19,6 +19,7 @@ Only after all 3 Subagents complete their verification, compile the results and 
 Attempt to locate the earliest public post (blog, paper, tweet, GitHub Issue) defining or popularizing the term, record date, author/source, and original wording.
 
 **Origin Tracing Methods** (priority from high to low):
+
 - Search the original proposer's blog/site (e.g., Martin Fowler, Simon Willison, Andrej Karpathy, Chip Huyen)
 - Use Google search: `"[term]" site:martinfowler.com OR site:simonwillison.net OR site:karpathy.ai`
 - Use Bing search: `"[term]" AI engineering OR methodology`
@@ -28,6 +29,7 @@ Attempt to locate the earliest public post (blog, paper, tweet, GitHub Issue) de
 - Find earliest discussion post on HN/Reddit
 
 **Time Range Principle**:
+
 - If the concept existed before the query time range, still complete full tracing
 - Report should mark the concept's **earliest proposed time** and **current attention peak time**
 
@@ -77,7 +79,8 @@ Output format for each concept:
 
 ## 6. Controversy Identification
 
-For each verified concept, Subagent-C must explicitly address:
+For each verified concept, the Subagent must explicitly address:
+
 - What controversies exist around this concept?
 - What are the viewpoints of different parties?
 - Is there any criticism from authoritative sources?
@@ -86,9 +89,10 @@ If no controversy found, explicitly state: "No significant controversy identifie
 
 ## 7. Summary and Recommendations
 
-After all 3 Subagents complete verification, compile a summary including:
+After the Subagent completes verification, compile a summary including:
+
 - Verified origin with evidence links
-- List of independent corroborating sources (minimum 3 required)
+- List of independent corroborating sources (as many as found; a 🧪 experimental concept may legitimately have only the original authoritative source, in which case mark `【未形成讨论】` rather than excluding it)
 - Controversy summary with different viewpoints clearly presented
 - Final maturity assessment with reasoning
 - Recommendation: Include in report or exclude (with reason)

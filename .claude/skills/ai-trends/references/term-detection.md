@@ -80,6 +80,7 @@ Append search results to candidate term records (occurrence count, source domain
 Use all possible means to verify the term's source (proposer, proposing organization, first appearing article or paper), record complete original source links for later use.
 
 **Origin Tracing Priority**:
+
 1. **First post by authoritative blogger**: Priority check of Martin Fowler, Simon Willison, Andrej Karpathy, Chip Huyen, Paul Graham blogs/sites
 2. **Academic source**: First appearance time in arXiv papers
 3. **GitHub history**: Earliest records in Issue, PR, Commit history
@@ -88,13 +89,15 @@ Use all possible means to verify the term's source (proposer, proposing organiza
 6. **Search engines**: Use Google, Bing, DuckDuckGo respectively for different results
 
 **Search Engine Query Templates** (use at least 2-3 different search engines for each term):
-```
+
+```text
 Google: "[term]" OR "[term English]" site:martinfowler.com OR site:simonwillison.net
 Bing: "[term]" AI engineering methodology origin
 DuckDuckGo: "[term]" first introduced OR coined
 ```
 
 **Report Requirements**:
+
 - Each term must record: earliest proposed date, earliest proposer/institution, original article/paper link
 - If unable to find corroborating source, mark as `【未经核实】` (Unverified)
 - If multiple search engine results are inconsistent, mark as `【有争议】` (Controversial) and present different viewpoints
@@ -103,6 +106,6 @@ DuckDuckGo: "[term]" first introduced OR coined
 
 Generate structured list for each candidate term:
 
-| Term | Occurrences | Source URL | Earliest Detection Date | Summary |
-|------|------------:|------------|:-----------------------:|---------|
-| [term] | [N] | [complete link to specific page mentioning the term] | [date] | [one-sentence summary] |
+| Term   | Occurrences   | Source URL                                           | Earliest Detection Date   | Summary                |
+| ------ | ------------: | ---------------------------------------------------- | :-----------------------: | ---------------------- |
+| [term] | [N]           | [complete link to specific page mentioning the term] | [date]                    | [one-sentence summary] |
