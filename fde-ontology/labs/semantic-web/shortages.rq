@@ -1,0 +1,13 @@
+PREFIX ex: <https://example.org/supply-chain/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?order ?shortage WHERE {
+    ?order rdf:type/rdfs:subClassOf* ex:OrderLine ;
+           ex:tenant ?tenant ;
+           ex:needed ?needed ;
+           ex:observation/ex:available ?available .
+    BIND(?needed - ?available AS ?shortage)
+    FILTER(?shortage > 0)
+}
+ORDER BY ?order

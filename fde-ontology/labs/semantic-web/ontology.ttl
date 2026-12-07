@@ -1,0 +1,19 @@
+@prefix ex: <https://example.org/supply-chain/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:OrderLine a owl:Class .
+ex:PriorityOrderLine a owl:Class ; rdfs:subClassOf ex:OrderLine .
+ex:InventoryObservation a owl:Class .
+ex:observation a owl:ObjectProperty ; rdfs:range ex:InventoryObservation .
+ex:needed a owl:DatatypeProperty ; rdfs:range xsd:integer .
+ex:available a owl:DatatypeProperty ; rdfs:range xsd:integer .
+ex:tenant a owl:DatatypeProperty ; rdfs:range xsd:string .
+
+ex:northOrder100 a ex:PriorityOrderLine ;
+    ex:tenant "north" ; ex:needed 20 ; ex:observation ex:northObservation1 .
+ex:northObservation1 a ex:InventoryObservation ; ex:available 8 .
+ex:southOrder100 a ex:OrderLine ;
+    ex:tenant "south" ; ex:needed 12 ; ex:observation ex:southObservation1 .
+ex:southObservation1 a ex:InventoryObservation ; ex:available 2 .

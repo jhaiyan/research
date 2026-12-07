@@ -1,0 +1,13 @@
+@prefix ex: <https://example.org/supply-chain/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:OrderShape a sh:NodeShape ;
+    sh:targetClass ex:OrderLine ;
+    sh:property [ sh:path ex:tenant ; sh:datatype xsd:string ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path ex:needed ; sh:datatype xsd:integer ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 1 ] ;
+    sh:property [ sh:path ex:observation ; sh:class ex:InventoryObservation ; sh:minCount 1 ; sh:maxCount 1 ] .
+
+ex:InventoryShape a sh:NodeShape ;
+    sh:targetClass ex:InventoryObservation ;
+    sh:property [ sh:path ex:available ; sh:datatype xsd:integer ; sh:minCount 1 ; sh:maxCount 1 ; sh:minInclusive 0 ] .
